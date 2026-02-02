@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvestigaPro - Luis E. Monreal</title>
+    <style>
+        :root {
+            --brand-color: #0AC3B3;
+            --brand-dark: #08a194;
+            --text-main: #2d3436;
+            --bg-light: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+            color: var(--text-main);
+        }
+
+        /* Columna Izquierda Informativa */
+        .sidebar {
+            width: 320px;
+            background-color: var(--brand-color);
+            color: white;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h2 { font-size: 1.8rem; margin-bottom: 5px; }
+        .sidebar .author { font-weight: 300; font-size: 0.9rem; margin-bottom: 25px; opacity: 0.9; }
+        .sidebar p { line-height: 1.6; font-size: 0.95rem; opacity: 0.9; margin-bottom: 15px; }
+        
+        .sidebar .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .dev-tag {
+            margin-top: auto;
+            font-size: 0.8rem;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* Contenedor Principal */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        .tool-card {
+            background: white;
+            max-width: 850px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .verbo-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .verbo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .verbo-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--brand-dark);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #edf2f7;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--brand-color);
+            box-shadow: 0 0 0 3px rgba(10, 195, 179, 0.1);
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .full { grid-column: span 2; }
+
+        button {
+            width: 100%;
+            background-color: var(--brand-color);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background 0.3s ease;
+        }
+
+        button:hover { background-color: var(--brand-dark); }
+
+        .result-box {
+            margin-top: 35px;
+            padding: 25px;
+            background-color: #f0fdfa;
+            border: 2px solid var(--brand-color);
+            border-radius: 15px;
+            display: none;
+            text-align: center;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-text {
+            font-size: 1.4rem;
+            color: #1a4d48;
+            font-weight: 700;
+            display: block;
+            margin-top: 10px;
+            line-height: 1.3;
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>Metodología de la Investigación</h2>
+        <div class="author">por <strong>Luis E. Monreal</strong></div>
+        
+        <p>Esta herramienta ha sido desarrollada para facilitar la labor académica de estudiantes e investigadores.</p>
+        
+        <p>Es <strong>gratuita y de libre uso</strong>. Te invitamos a compartirla con colegas y amigos a quienes les pueda ser útil para estructurar sus tesis o proyectos.</p>
+        
+        <div class="badge">
+            🚀 <strong>Próximas actualizaciones:</strong><br>
+            Estamos trabajando en nuevas funciones para generar objetivos específicos y justificaciones automatizadas.
+        </div>
+        
+        <div class="dev-tag">
+            Desarrollado por Luis E. Monreal<br>
+            Versión 1.6 - 2026
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="tool-card">
+            <div class="verbo-header">
+                <h3 style="margin-top:0">Constructor de Títulos</h3>
+                <p style="color:#636e72">Estructura técnica: Propósito + Objeto + Población + Contexto</p>
+            </div>
+
+            <div class="verbo-grid">
+                <div class="verbo-group">
+                    <label>Exploratorio</label>
+                    <select onchange="updateProp(this)">
+                        <option value="">-- Verbos --</option>
+                        <option value="Conocer">Conocer</option>
+                        <option value="Definir">Definir</option>
+                        <option value="Detectar">Detectar</option>
+                        <option value="Indagar">Indagar</option>
+                        <option value="Explorar">Explorar</option>
+                        <option value="Identificar">Identificar</option>
+                    </select>
+                </div>
+                <div class="verbo-group">
+                    <label>Descriptivo</label>
+                    <select onchange="updateProp(this)">
+                        <option value="">-- Verbos --</option>
+                        <option value="Analizar">Analizar</option>
+                        <option value="Caracterizar">Caracterizar</option>
+                        <option value="Clasificar">Clasificar</option>
+                        <option value="Describir">Describir</option>
+                        <option value="Diagnosticar">Diagnosticar</option>
+                        <option value="Comparar">Comparar</option>
+                    </select>
+                </div>
+                <div class="verbo-group">
+                    <label>Explicativo</label>
+                    <select onchange="updateProp(this)">
+                        <option value="">-- Verbos --</option>
+                        <option value="Determinar">Determinar</option>
+                        <option value="Evaluar">Evaluar</option>
+                        <option value="Explicar">Explicar</option>
+                        <option value="Comprobar">Comprobar</option>
+                        <option value="Relacionar">Relacionar</option>
+                        <option value="Validar">Validar</option>
+                    </select>
+                </div>
+                <div class="verbo-group">
+                    <label>Aplicativo</label>
+                    <select onchange="updateProp(this)">
+                        <option value="">-- Verbos --</option>
+                        <option value="Diseñar">Diseñar</option>
+                        <option value="Proponer">Proponer</option>
+                        <option value="Implementar">Implementar</option>
+                        <option value="Optimizar">Optimizar</option>
+                        <option value="Desarrollar">Desarrollar</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-grid">
+                <div class="full">
+                    <label>Propósito (Sustantivo)</label>
+                    <input type="text" id="in_prop" placeholder="Ej: Análisis de...">
+                </div>
+                <div class="full">
+                    <label>Objeto de Estudio</label>
+                    <input type="text" id="in_obj" placeholder="ej. el rendimiento laboral">
+                </div>
+                <div>
+                    <label>Población</label>
+                    <input type="text" id="in_pob" placeholder="ej. personal administrativo">
+                </div>
+                <div>
+                    <label>Contexto (Opcional)</label>
+                    <input type="text" id="in_con" placeholder="ej. en empresas estatales, 2026">
+                </div>
+            </div>
+
+            <button onclick="build()">Construir Título </button>
+
+            <div id="final-box" class="result-box">
+                <strong style="color: var(--brand-dark)">Resultado sugerido:</strong>
+                <span id="final-title" class="result-text"></span>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const mapping = {
+            "Conocer": "Conocimiento de", "Definir": "Definición de", "Detectar": "Detección de", 
+            "Indagar": "Indagación de", "Explorar": "Exploración de", "Identificar": "Identificación de",
+            "Analizar": "Análisis de", "Caracterizar": "Caracterización de", "Clasificar": "Clasificación de",
+            "Describir": "Descripción de", "Diagnosticar": "Diagnóstico de", "Comparar": "Comparación de",
+            "Determinar": "Determinación de", "Evaluar": "Evaluación de", "Explicar": "Explicación de",
+            "Comprobar": "Comprobación de", "Relacionar": "Relación entre", "Validar": "Validación de",
+            "Diseñar": "Diseño de", "Proponer": "Propuesta de", "Implementar": "Implementación de",
+            "Optimizar": "Optimización de", "Desarrollar": "Desarrollo de"
+        };
+
+        function updateProp(el) {
+            if(!el.value) return;
+            document.getElementById('in_prop').value = mapping[el.value] || el.value;
+            document.querySelectorAll('select').forEach(s => { if(s !== el) s.selectedIndex = 0; });
+        }
+
+        function build() {
+            const p = document.getElementById('in_prop').value.trim();
+            const o = document.getElementById('in_obj').value.trim();
+            const b = document.getElementById('in_pob').value.trim();
+            const c = document.getElementById('in_con').value.trim();
+
+            if(!p || !o || !b) {
+                alert("Por favor, completa los campos requeridos.");
+                return;
+            }
+
+            let res = `${p} ${o} en ${b}`;
+            if(c) res += ` ${c}`;
+            
+            res = res.replace(/\s+/g, ' ').trim();
+            res = res.charAt(0).toUpperCase() + res.slice(1);
+            if(!res.endsWith('.')) res += '.';
+
+            document.getElementById('final-title').innerText = res;
+            document.getElementById('final-box').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
